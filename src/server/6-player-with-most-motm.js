@@ -1,29 +1,24 @@
 // Find a player who has won the highest number of Player of the Match awards for each season
 
-function playerWithMostMotm(matches){
-    let playersMotm = {};
-    for(let match of matches){
-        if(!playersMotm[match.season]){
-            playersMotm[match.season]={};
-        }
-        if(!playersMotm[match.season][match.player_of_match]){
-            playersMotm[match.season][match.player_of_match] = 0;
-        }
-        playersMotm[match.season][match.player_of_match]++;
-    }
-    let playerMotmEachSeason={};
-    for(let season in playersMotm){
-        let max=0;
-        let playername;
-        for(let player in playersMotm[season]){
-            if(playersMotm[season][player] > max){
-                max=playersMotm[season][player];
-                playername = player;
+const playerWithMostMotm = (matches) => {
+    const playersMotm = matches.reduce((acc, match) => {
+        if(!acc[match.season])   acc[match.season]={};
+        if(!acc[match.season][match.player_of_match])   acc[match.season][match.player_of_match] = 0;
+        acc[match.season][match.player_of_match]++;
+        return acc;    
+    },{});
+    const playerMotmEachSeason = Object.entries(playersMotm).reduce((result, [season, data]) => {
+        let maxMotmPlayer= Object.entries(data).reduce(([max,maxPlayer] , [player, motm]) => {
+            if(motm > max){
+                max = motm;
+                maxPlayer = player;
             }
-        }
-        playerMotmEachSeason[season] = playername;
-    }
-    return playerMotmEachSeason;
+            return [max,maxPlayer];
+        },[0,'']);
+        result[season] = maxMotmPlayer[1];
+        return result;
+    },{})
+    return playerMotmEachSeason
 }
 
 module.exports = playerWithMostMotm;

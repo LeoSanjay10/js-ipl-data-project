@@ -1,28 +1,25 @@
 // Find the highest number of times one player has been dismissed by another player
 
-function highestNoofTimesDismissals(deliveries){
-    let dismissals={};
-    for(let delivery of deliveries){
+const highestNoofTimesDismissals = (deliveries) => {
+    const dismissals = deliveries.reduce((acc,delivery) => {
         let batsman = delivery.batsman;
         let bowler = delivery.bowler;
-        let playerDismissed=delivery.player_dismissed;
+        let playerDismissed = delivery.player_dismissed;
         let dismissalKind = delivery.dismissal_kind;
-        if(playerDismissed && dismissalKind!='run out'){
+        if(playerDismissed && dismissalKind!= 'run out'){
             let key = batsman + ' - ' + bowler;
-            if(!dismissals[key]){
-                dismissals[key] = 0;
-            }
-            dismissals[key]++;
+            if(!acc[key])   acc[key]=0;
+            acc[key]++;
         }
-    }
-    let max=0;
-    let highestNoOfDismissals;
-    for(let key in dismissals){
-        if(dismissals[key] > max){
-            highestNoOfDismissals = key;
-            max = dismissals[key];
+        return acc;
+    },{})
+    const highestNoOfDismissals = Object.entries(dismissals).reduce((acc , [key , dismissal]) => {
+        if(dismissal > acc[1]){
+            acc[1] = dismissal;
+            acc[0] = key;
         }
-    }
+        return acc;
+    },['' , 0])
     return highestNoOfDismissals;
 }
 

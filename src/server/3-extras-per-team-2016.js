@@ -1,22 +1,30 @@
 // Extra runs conceded per team in the year 2016
 
-function extrasPerTeam2016(matches,deliveries){
-    let matchIds2016={};
-    for(let match of matches){
-        if(match.season == 2016){
-            matchIds2016[match.id]=true;
+const topTenEconomicalBowlers2015 = (matches, deliveries) =>{
+    const matchIds2015 = matches.filter(match => match.season == 2015).map(match => match.id);
+    const economyOfBowlers2015 = deliveries.filter(delivery => matchIds2015.includes(delivery.match_id)).reduce((acc, delivery) => {
+        let bowler = delivery.bowler;
+        if(!acc[bowler]){
+            acc[bowler]={};
         }
-    }
-    let runsConcededPerTeam={};
-    for(let delivery of deliveries){
-        if(matchIds2016[delivery.match_id]){
-            if(!runsConcededPerTeam[delivery.bowling_team]){
-                runsConcededPerTeam[delivery.bowling_team] = 0;
-            }
-            runsConcededPerTeam[delivery.bowling_team] += Number(delivery.extra_runs);
+        if(!acc[bowler].runs){
+            acc[bowler].runs = 0;
         }
-    }
-    return runsConcededPerTeam;
+        if(!acc[bowler].balls){
+            acc[bowler].balls = 0;
+        }
+        acc[bowler].runs += delivery.total_runs - delivery.bye_runs - delivery.legbye_runs;
+        acc[bowler].balls++
+        return acc;
+    },{});
+    const economy = Object.entries(economyOfBowlers2015).reduce((acc, [bowler,data]) =>{
+        acc.push({
+            bowler,
+            econ  : (data.runs/data.balls)*6
+        })
+        return acc;
+    },[]).sort((a,b) => a.econ - b.econ).slice(0,10);
+    return economy;
 }
 
 module.exports =extrasPerTeam2016;

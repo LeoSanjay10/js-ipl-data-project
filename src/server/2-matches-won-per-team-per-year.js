@@ -1,17 +1,19 @@
 // Number of matches won per team per year in IPL.
 
-function noOfMatchesWonPerTeamPerYear(matches){
-    let matchesWonPerTeamPerYear={};
-    for(let match of matches){
-        if(!matchesWonPerTeamPerYear[match.season]){
-            matchesWonPerTeamPerYear[match.season]={};
+const noOfMatchesWonPerTeamPerYear = (matches) => {
+    const matchesWonPerTeamPerYear = matches.reduce( (acc,match) => {
+        let winner = match.winner;
+        let season = match.season;
+        if(!acc[season]){
+            acc[season] = {};
         }
-        if(!matchesWonPerTeamPerYear[match.season][match.winner]){
-            matchesWonPerTeamPerYear[match.season][match.winner]=0;
+        if(!acc[season][winner]){
+            acc[season][winner] = 0;
         }
-        matchesWonPerTeamPerYear[match.season][match.winner]++;
-    }
-    return matchesWonPerTeamPerYear;
-}
+        acc[season][winner]++
+        return acc;
+    },{})
+    return matchesWonPerTeamPerYear
+};
 
 module.exports = noOfMatchesWonPerTeamPerYear;

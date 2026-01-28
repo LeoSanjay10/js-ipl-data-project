@@ -1,13 +1,11 @@
-function matchesPerYear(matches){
-    let noOfMatchesPerYear={};
-    for(let match of matches){
-        if(noOfMatchesPerYear[match.season]){
-            noOfMatchesPerYear[match.season]++;
+const matchesPerYear = (matches) => {
+    const noOfMatchesPerYear = matches.reduce((acc,match) => {
+        if(!acc[match.season]){
+            acc[match.season]=0;
         }
-        else{
-            noOfMatchesPerYear[match.season]=1;
-        }
-    }
+        acc[match.season]++;
+        return acc;
+    },{});
     return noOfMatchesPerYear;
 }
 
